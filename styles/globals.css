@@ -1,0 +1,168 @@
+/* ─── Custom font: Advercase ─────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Advercase';
+  src: url('/fonts/Advercase-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Advercase';
+  src: url('/fonts/Advercase-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── External font imports — after @font-face ───────────────────────────── */
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=EB+Garamond:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ──────────────────────────────────────────────── */
+:root {
+  /* Core brand */
+  --color-brand-blue: #0957c9;
+  --color-brand-red: #ee473a;
+  --color-brand-cream: #f9f5ed;
+  --color-brand-dark: #0a0a12;
+
+  /* Flavor: Spicy Buffalo */
+  --color-buffalo-primary: #ee473a;
+  --color-buffalo-secondary: #90191c;
+
+  /* Flavor: Hot Honey Mustard */
+  --color-honey-primary: #f7a62c;
+  --color-honey-secondary: #7b5120;
+
+  /* Flavor: Goddess Ranch */
+  --color-ranch-primary: #59934e;
+  --color-ranch-secondary: #215f2f;
+
+  /* Semantic aliases */
+  --background: var(--color-brand-cream);
+  --foreground: var(--color-brand-dark);
+  --accent: var(--color-brand-blue);
+
+  /* Header height: promo bar (36px) + nav (56px) */
+  --header-h: 92px;
+}
+
+/* ─── Base Resets ────────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Satoshi", system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Advercase', 'EB Garamond', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  code, kbd, samp, pre {
+    font-family: "Space Mono", "Courier New", monospace;
+  }
+}
+
+/* ─── Keyframe animations ────────────────────────────────────────────────── */
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Vibe image treatment ───────────────────────────────────────────────── */
+/*
+ * Apply .vibe-wrap to the container div around any lifestyle/found-footage photo.
+ * Apply .vibe-img to the <img> / next/image className.
+ * Product shots (sachets, packaging) should NOT use these classes.
+ */
+
+.vibe-img {
+  filter: saturate(0.85) contrast(1.05) brightness(0.95);
+}
+
+.vibe-wrap {
+  position: relative;
+}
+
+/* Grain overlay */
+.vibe-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.055;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+  border-radius: inherit;
+}
+
+/* Warm tone overlay */
+.vibe-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(160, 110, 55, 0.04);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+/* ─── Utility Layer ──────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: 'Advercase', 'EB Garamond', Georgia, 'Times New Roman', serif;
+  }
+
+  .font-body {
+    font-family: "Satoshi", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-label {
+    font-family: "Space Mono", "Courier New", monospace;
+  }
+
+  .hero-item {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
